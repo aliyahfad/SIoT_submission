@@ -14,3 +14,21 @@ params = {
 
 responses = openmeteo.weather_api(url, params=params)
 
+response = responses[0]
+print(f"Coordinates: {response.Latitude()}°N {response.Longitude()}°E")
+print(f"Elevation: {response.Elevation()} m asl")
+print(f"Timezone difference to GMT+0: {response.UtcOffsetSeconds()}s")
+
+# Process current data. The order of variables needs to be the same as requested.
+current = response.Current()
+current_temperature_2m = current.Variables(0).Value()
+current_precipitation = current.Variables(1).Value()
+current_apparent_temperature = current.Variables(2).Value()
+current_weather_code = current.Variables(3).Value()
+current_wind_speed = current.Variables(4).Value()
+
+print(f"Current time: {current.Time()}")
+print(f"Current temperature_2m: {current_temperature_2m}")
+print(f"Current precipitation: {current_precipitation}")
+print(f"Current apparent temperature: {current_apparent_temperature}")
+print(f"Current wind speed: {current_wind_speed}")
