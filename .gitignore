@@ -1,0 +1,7 @@
+*.db
+*.db-journal
+*.db-wal
+.env
+__pycache__/
+trains_test.py
+prayer_test.py
