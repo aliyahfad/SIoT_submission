@@ -1,0 +1,5 @@
+method,held,smoothed_5s,smoothed_20s
+lidar,0.850,0.850,0.848
+radar_raw,0.794,0.796,0.823
+radar_median,0.793,0.798,0.823
+radar_kalman,0.795,0.798,0.822

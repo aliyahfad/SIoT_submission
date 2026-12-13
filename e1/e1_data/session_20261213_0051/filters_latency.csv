@@ -1,0 +1,5 @@
+method,best_lag_s,median_err_at_0s_m,median_err_at_best_m
+lidar,-0.050,0.127,0.127
+radar_raw,0.400,0.283,0.180
+radar_median,0.600,0.343,0.177
+radar_kalman,0.500,0.321,0.185

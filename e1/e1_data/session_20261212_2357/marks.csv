@@ -1,0 +1,15 @@
+id,x_m,y_m,posture
+A,0.00,0.00,stand
+B,0.80,0.00,stand
+C,1.60,0.00,stand
+D,1.20,0.40,stand
+E,0.40,0.40,stand
+F,0.80,0.80,stand
+G,1.60,0.80,stand
+H,1.20,1.20,stand
+DESK,0.40,1.08,sit
+BED1,2.23,-0.30,lie
+BED2,2.60,-0.30,lie
+PRAY,1.31,0.51,pray
+MIRROR,1.77,1.07,active
+KITCHEN,0.60,0.00,active

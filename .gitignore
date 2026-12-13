@@ -5,3 +5,4 @@
 __pycache__/
 trains_test.py
 prayer_test.py
+lidar-env/

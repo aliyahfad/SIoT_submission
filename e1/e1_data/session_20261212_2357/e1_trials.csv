@@ -1,0 +1,33 @@
+sensor,trial,condition,target,frames,detection_rate,calibration,jitter_m,bias_m,mean_err_m,median_err_m,p95_err_m,rmse_m,longest_gap_s,cam_median_err_m,cam_p95_err_m,ghost_rate
+lidar,T00_empty,empty,,575,0.000,,,,,,,,,,,
+lidar,T01_stand_A,stand,A,639,1.000,leave-one-out,0.008,0.622,0.622,0.621,0.634,0.622,,,,
+lidar,T02_stand_B,stand,B,584,1.000,leave-one-out,0.004,0.247,0.247,0.247,0.253,0.247,,,,
+lidar,T03_stand_C,stand,C,578,1.000,leave-one-out,0.004,0.210,0.210,0.210,0.223,0.210,,,,
+lidar,T04_stand_D,stand,D,560,1.000,leave-one-out,0.004,0.108,0.108,0.108,0.113,0.108,,,,
+lidar,T05_stand_E,stand,E,579,1.000,leave-one-out,0.004,0.247,0.247,0.247,0.254,0.247,,,,
+lidar,T06_stand_F,stand,F,576,1.000,leave-one-out,0.002,0.101,0.101,0.101,0.104,0.101,,,,
+lidar,T07_stand_G,stand,G,624,1.000,leave-one-out,0.004,0.143,0.143,0.143,0.149,0.143,,,,
+lidar,T08_stand_H,stand,H,585,1.000,leave-one-out,0.005,0.264,0.264,0.264,0.269,0.264,,,,
+lidar,T09_sit_DESK,sit,DESK,1333,1.000,all standing marks,0.066,0.019,0.068,0.071,0.086,0.069,,,,
+lidar,T10_lie_BED1,lie,BED1,1153,1.000,all standing marks,0.009,0.146,0.146,0.146,0.155,0.146,,,,
+lidar,T11_lie_BED2,lie,BED2,1175,1.000,all standing marks,0.004,0.063,0.063,0.063,0.069,0.063,,,,
+lidar,T12_pray_PRAY,pray,PRAY,2614,1.000,all standing marks,0.278,0.045,0.274,0.245,0.532,0.296,,,,
+lidar,T13_active_MIRROR,active,MIRROR,1183,1.000,all standing marks,0.149,0.319,0.330,0.260,0.735,0.369,,,,
+lidar,T14_active_KITCHEN,active,KITCHEN,1333,0.877,all standing marks,0.203,0.151,0.247,0.219,0.433,0.272,,,,
+lidar,W_A-C_1,walk,A-C,463,1.000,all standing marks,,,0.134,0.130,0.278,0.154,0.062,0.233,0.410,
+radar,T00_empty,empty,,315,0.000,,,,,,,,,,,0.000
+radar,T01_stand_A,stand,A,314,1.000,leave-one-out,0.055,1.170,1.170,1.172,1.238,1.171,,,,0.000
+radar,T02_stand_B,stand,B,315,1.000,leave-one-out,0.186,0.418,0.459,0.514,0.709,0.488,,,,0.000
+radar,T03_stand_C,stand,C,314,1.000,leave-one-out,0.122,1.013,1.016,0.959,1.254,1.023,,,,0.000
+radar,T04_stand_D,stand,D,314,1.000,leave-one-out,0.411,1.426,1.428,1.407,2.517,1.516,,,,0.000
+radar,T05_stand_E,stand,E,315,1.000,leave-one-out,0.164,0.437,0.450,0.495,0.619,0.477,,,,0.000
+radar,T06_stand_F,stand,F,315,1.000,leave-one-out,0.075,0.395,0.396,0.410,0.533,0.404,,,,0.000
+radar,T07_stand_G,stand,G,315,1.000,leave-one-out,0.113,0.808,0.809,0.774,0.963,0.817,,,,0.000
+radar,T08_stand_H,stand,H,315,0.971,leave-one-out,0.117,0.281,0.303,0.306,0.419,0.313,,,,0.000
+radar,T09_sit_DESK,sit,DESK,652,1.000,all standing marks,0.046,0.729,0.730,0.720,0.816,0.731,,,,0.000
+radar,T10_lie_BED1,lie,BED1,650,0.794,all standing marks,0.035,0.941,0.942,0.937,0.989,0.942,,,,0.000
+radar,T11_lie_BED2,lie,BED2,651,0.631,all standing marks,0.001,1.213,1.213,1.213,1.213,1.213,,,,0.000
+radar,T12_pray_PRAY,pray,PRAY,1325,1.000,all standing marks,0.238,0.206,0.299,0.262,0.570,0.333,,,,0.000
+radar,T13_active_MIRROR,active,MIRROR,652,1.000,all standing marks,0.356,0.848,0.879,0.744,1.694,0.945,,,,0.011
+radar,T14_active_KITCHEN,active,KITCHEN,652,1.000,all standing marks,0.439,0.220,0.482,0.400,0.951,0.532,,,,0.644
+radar,W_A-C_1,walk,A-C,203,1.000,all standing marks,,,0.271,0.208,0.583,0.337,0.090,0.621,1.237,1.000

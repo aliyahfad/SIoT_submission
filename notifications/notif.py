@@ -38,12 +38,12 @@ def getting_ready(next_train, minutes_until, train_status, rain_status):
                  {"next_train_to_blackfriars": next_train,
                   "time_till_next_train": minutes_until
                   "train_status": train_status,
-	       "current_rain_status": rain_status},
+	       "current_rain_status": rain_status}
                  fallback=f"Let's get going now, places to be and people to see! The next train is at {next_train} ({train_status}) in {minutes_until} minutes! Weather currently is {rain_status}")
     notify(msg, title="Let's gooo!", priority="high", tags="shout")
 
 def welcome_home():
-    
+    ...
 
 #BEHAVIOUR NUDGES
 def desk_too_long(minutes):
@@ -53,8 +53,10 @@ def desk_too_long(minutes):
     notify(msg, title="Desk check", tags="hourglass")
 
 def lie_in():
-    
+    ...
+
+
 def late_night():
-    
+    ...
            
 #EXTERNAL ALERTS

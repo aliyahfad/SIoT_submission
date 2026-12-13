@@ -1,0 +1,15 @@
+sensor,true,raw_accuracy,held_accuracy,smoothed_accuracy
+lidar,ALL,0.850,0.850,0.850
+lidar,bed,1.000,1.000,1.000
+lidar,desk,1.000,1.000,1.000
+lidar,kitchen,0.945,0.945,0.932
+lidar,mirror,1.000,1.000,1.000
+lidar,none,0.777,0.777,0.797
+lidar,prayer,0.605,0.605,0.599
+radar,ALL,0.767,0.794,0.796
+radar,bed,0.812,0.965,0.974
+radar,desk,0.914,0.914,0.914
+radar,kitchen,0.745,0.745,0.688
+radar,mirror,1.000,1.000,1.000
+radar,none,0.556,0.556,0.579
+radar,prayer,0.816,0.816,0.847
