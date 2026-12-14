@@ -5,6 +5,7 @@
 *.npy
 *.npz
 .env
+rgb/
 __pycache__/
 trains_test.py
 prayer_test.py
