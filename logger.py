@@ -26,6 +26,13 @@ PARAMS = {
         "wind_speed_10m",
     ],
 }
+FORECAST_PARAMS = {
+    "latitude": LAT,
+    "longitude": LON,
+    "hourly": ["temperature_2m", "precipitation_probability", "precipitation", "weather_code"],
+    "forecast_hours": 12,          # the next 12 hours
+    "timezone": "GMT",             # same as your current-weather times
+}
 
 #train constants
 RDM_KEY = os.environ.get("RDM_API_KEY", "")
@@ -51,6 +58,16 @@ def get_weather():
         "weather_code": current["weather_code"],
         "wind_kmh": current["wind_speed_10m"],
     }
+
+def get_forecast():
+    r = requests.get(URL, params=FORECAST_PARAMS, timeout=10)
+    r.raise_for_status()
+    h = r.json()["hourly"]         # each value is a list, one entry per hour
+    return [{"forecast_time": h["time"][i],
+             "temp_c": h["temperature_2m"][i],
+             "precip_prob": h["precipitation_probability"][i],
+             "precip_mm": h["precipitation"][i],
+             "weather_code": h["weather_code"][i]} for i in range(len(h["time"]))]
 
 def get_trains():
     r = requests.get(
@@ -101,6 +118,15 @@ def setup_db():
     """)
 
     con.execute("""
+        CREATE TABLE IF NOT EXISTS forecast (
+            polled_at     TEXT,     -- when we asked (UTC)
+            forecast_time TEXT,     -- the hour the forecast is for (GMT)
+            lead_h        INTEGER,  -- how many hours ahead (0 = this hour)
+            temp_c REAL, precip_prob INTEGER, precip_mm REAL, weather_code INTEGER
+        )
+    """)
+
+    con.execute("""
         CREATE TABLE IF NOT EXISTS prayer_times (
             date TEXT PRIMARY KEY,
             fajr TEXT, sunrise TEXT, dhuhr TEXT, asr TEXT,
@@ -139,6 +165,16 @@ def save_weather(con, w):
          w["precip_mm"], w["weather_code"], w["wind_kmh"]),
     )
     con.commit()   # without this, nothing is written to the file
+
+def do_forecast(con):
+    hour = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H")
+    if con.execute("SELECT 1 FROM forecast WHERE polled_at LIKE ?", (hour + "%",)).fetchone():
+        return                     # already saved this hour
+    polled_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    rows = [(polled_at, f["forecast_time"], i, f["temp_c"], f["precip_prob"],
+             f["precip_mm"], f["weather_code"]) for i, f in enumerate(get_forecast())]
+    con.executemany("INSERT INTO forecast VALUES (?, ?, ?, ?, ?, ?, ?)", rows)
+    con.commit()
 
 def save_trains(con, trains):
     polled_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -192,5 +228,6 @@ if __name__ == "__main__":
         poll_source(con, "weather", do_weather)
         poll_source(con, "trains", do_trains)
         poll_source(con, "prayers", do_prayers)
+        poll_source(con, "forecast", do_forecast)
         elapsed = time.time() - start
         time.sleep(max(0, INTERVAL_S - elapsed))

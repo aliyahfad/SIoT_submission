@@ -1,0 +1,6 @@
+level,A1_activity_bacc,A2_prayer_bacc,A2_prayer_auc,usefulness_zone_acc
+raw 10 Hz,0.753,0.762,0.883,0.873
+no speed / target count,0.725,0.793,0.897,0.873
+1 Hz,0.721,0.714,0.872,0.880
+zones only (1 Hz),0.753,0.851,0.851,0.880
+one zone per 30 s,0.789,0.976,0.951,0.957

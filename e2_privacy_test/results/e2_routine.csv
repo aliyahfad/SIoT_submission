@@ -1,0 +1,6 @@
+data available to attacker,signal used,inside,outside,ratio,p_wide,p_local
+raw radar log (10 Hz positions),low-body episodes per home-hour,16.3274,7.8861,2.0704,0.0010,0.0010
+raw radar log (10 Hz positions),low-body episodes per moving hour,27.4286,23.5746,1.1635,0.1159,0.3047
+presence per minute (no positions),share of minutes someone is home,0.2554,0.3474,0.7350,0.8661,1.0000
+presence per hour,share of hours someone is home,,,0.7846,0.9570,0.7053
+daily totals (time per zone per day),-,,,,,

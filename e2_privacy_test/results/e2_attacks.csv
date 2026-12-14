@@ -1,0 +1,9 @@
+sensor,attack,balanced_acc,chance,auc
+lidar,A1 activity (6 classes),0.921,0.167,
+lidar,"A1 activity, location removed",0.917,0.167,
+lidar,A2 prayer vs rest,0.936,0.500,1.000
+lidar,"A2 prayer, location removed",0.771,0.500,0.945
+radar,A1 activity (6 classes),0.753,0.167,
+radar,"A1 activity, location removed",0.498,0.167,
+radar,A2 prayer vs rest,0.762,0.500,0.883
+radar,"A2 prayer, location removed",0.532,0.500,0.613

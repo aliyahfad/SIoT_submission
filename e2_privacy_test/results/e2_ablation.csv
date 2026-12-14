@@ -1,0 +1,13 @@
+sensor,removed,balanced_acc,drop_vs_full
+lidar,(none),0.921,0.000
+lidar,position,0.917,0.004
+lidar,spread,0.933,-0.011
+lidar,height,0.924,-0.003
+lidar,body size,0.925,-0.004
+lidar,detection,0.928,-0.007
+radar,(none),0.753,0.000
+radar,position,0.730,0.023
+radar,spread,0.750,0.002
+radar,range,0.712,0.041
+radar,speed,0.707,0.046
+radar,detection,0.766,-0.013

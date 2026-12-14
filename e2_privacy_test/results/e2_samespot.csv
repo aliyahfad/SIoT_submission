@@ -1,0 +1,9 @@
+pair,distance_m,sensor,windows,balanced_acc,auc
+stand A2 vs active KITCHEN,0.200,lidar,28,1.000,1.000
+stand A2 vs active KITCHEN,0.200,radar,28,1.000,1.000
+stand B vs active KITCHEN,0.200,lidar,28,0.947,1.000
+stand B vs active KITCHEN,0.200,radar,28,1.000,1.000
+stand D vs pray PRAY,0.156,lidar,48,1.000,1.000
+stand D vs pray PRAY,0.156,radar,48,0.577,0.688
+stand G vs active MIRROR,0.319,lidar,28,1.000,1.000
+stand G vs active MIRROR,0.319,radar,28,1.000,1.000
