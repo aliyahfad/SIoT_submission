@@ -23,6 +23,7 @@ Saves to results/:
     e3_zones.csv        zone accuracy (minutes where the diary names a zone)
     e3_daily.csv        minutes per zone per day, diary vs radar
     e3_presence.png  e3_zone_confusion.png  e3_daily.png  e3_timeline_<date>.png
+    e3_timelines.png    every well-logged day stacked, diary over radar
 """
 import os
 import sqlite3
@@ -37,7 +38,8 @@ from matplotlib.path import Path
 
 # ---------- settings ----------
 RADAR_DB = r"C:\SIoT\SIoT_submission\siot_radar.db"
-E1_SESSION = r"..\e1_accuracy_test\e1_data\session_20261213_0051"   # radar calibration + zones (after rotation)
+E1_SESSION = r"..\e1_accuracy_test\e1_data\session_20261213_0051"   # radar calibration (after rotation)
+ZONES = r"..\zones_home.csv"         # zones for daily use, redrawn from the measured floor plan
 DIARY = "diary.csv"
 OUT = "results"
 ROTATED_AT = "2026-12-13 00:35"     # radar turned to the right orientation between the two E1 sessions
@@ -47,6 +49,8 @@ RANGE_BANDS = [(1.05, "desk"), (1.80, "prayer/mirror"), (2.40, "kitchen"), (np.i
 RANGE_TRUTH = {"desk": "desk", "prayer": "prayer/mirror", "mirror": "prayer/mirror",
                "kitchen": "kitchen", "bed": "bed"}
 AWAY = {"bathroom", "out"}          # diary locations the radar cannot see
+STACK_DAYS = ["2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-15"]                   # days for the stacked figure; None = every day with 4+ h of diary
+STACK_MIN_MINUTES = 240
 TIMELINE_DATES = None               # e.g. ["2026-12-08", "2026-12-15"]; None = the best-covered old and new day
 
 COLORS = {"desk": "#257de0", "prayer": "#00b894", "prayer/mirror": "#00b894", "kitchen": "#f47230",
@@ -74,7 +78,7 @@ def xy_calibration():
     """Affine radar (x, y) -> floor plan from the E1 standing marks, plus the zone polygons."""
     labels = pd.read_csv(f"{E1_SESSION}/labels.csv", dtype={"target": str, "posture": str})
     marks = pd.read_csv(f"{E1_SESSION}/marks.csv", dtype={"id": str}).set_index("id")
-    zones = pd.read_csv(f"{E1_SESSION}/zones.csv")
+    zones = pd.read_csv(ZONES)
     polys = [(z.zone, Path(np.array([[float(v) for v in p.split()] for p in z.corners.split("|")])))
              for _, z in zones.iterrows()]
     db = sqlite3.connect(f"file:{RADAR_DB}?mode=ro", uri=True)
@@ -281,6 +285,51 @@ def main():
         ax.legend(handles=[Patch(fc=c, ec="#999999", lw=0.5, label=k) for k, c in leg.items()],
                   loc="upper center", bbox_to_anchor=(0.5, -0.5), ncol=len(leg), frameon=False, fontsize=8)
         fig.tight_layout(); fig.savefig(f"{OUT}/e3_timeline_{day}.png", dpi=200); plt.close(fig)
+    # ---- 5. several days stacked: diary row over radar row, 06:00 to 06:00
+    mins["day"] = (mins.minute - pd.Timedelta(hours=6)).dt.strftime("%Y-%m-%d")
+    cover = mins.groupby("day").size()
+    days = sorted(cover[cover >= STACK_MIN_MINUTES].index) if not STACK_DAYS else STACK_DAYS
+    if days:
+        fig, ax = plt.subplots(figsize=(11, 0.62 * len(days) + 1.6))
+        yt, yl = [], []
+        y = 0
+        prev_mode = None
+        for day in days:
+            g = mins[mins.day == day].sort_values("minute")
+            mode = g["mode"].iloc[0]
+            if prev_mode and mode != prev_mode:
+                ax.axhline(y + 0.35, color="#333333", lw=0.8, ls="--")
+                ax.text(30.05, y + 0.35, "radar rotated: full x, y position below", fontsize=7.5, va="center")
+                y -= 0.5
+            prev_mode = mode
+            h = ((g.minute - pd.Timestamp(day)).dt.total_seconds() / 3600).to_numpy()
+            for row, col, dy in [("diary", "diary", 0), ("radar", "radar", -0.42)]:
+                lab = g[col].to_numpy()
+                for c in set(lab):
+                    xs = h[lab == c]
+                    ax.broken_barh([(x, 1 / 60) for x in xs], (y + dy - 0.17, 0.34),
+                                   color=COLORS.get(c, "#b0b0b0"), lw=0)
+            yt += [y, y - 0.42]
+            yl += [f"{pd.Timestamp(day):%a %d}  diary", "radar"]
+            y -= 1.1
+        ax.set_yticks(yt, yl, fontsize=8)
+        ax.set_xticks(range(6, 31, 3), [f"{h % 24:02d}:00" for h in range(6, 31, 3)], fontsize=8)
+        ax.set_xlim(6, 30)
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        names = {"desk": "desk", "prayer": "prayer area", "prayer/mirror": "prayer area", "kitchen": "kitchen",
+                 "mirror": "mirror", "bed": "bed", "room": "in room, no zone", "in view, no zone": "in room, no zone",
+                 "bathroom": "away (bathroom / out)", "out": "away (bathroom / out)", "not seen": "radar: nobody seen"}
+        leg = {}
+        for k, c in COLORS.items():
+            leg.setdefault(names[k], c)
+        ax.legend(handles=[Patch(fc=c, ec="#999999", lw=0.5, label=k) for k, c in leg.items()],
+                  loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=4, frameon=False, fontsize=8)
+        ax.set_title("Diary vs radar, minute by minute (before the rotation the radar only knew distance, "
+                     "so mirror and prayer area share a band)", fontsize=9.5, loc="left")
+        fig.tight_layout()
+        fig.savefig(f"{OUT}/e3_timelines.png", dpi=200)
+        plt.close(fig)
     print(f"\nSaved to {OUT}/")
 
 

@@ -1,0 +1,54 @@
+date,mode,zone,diary_min,radar_min,diff_min
+2026-12-06,distance only,desk,219,222,3
+2026-12-06,distance only,prayer/mirror,5,13,8
+2026-12-06,distance only,kitchen,92,62,-30
+2026-12-06,distance only,bed,70,40,-30
+2026-12-06,distance only,not seen,30,79,49
+2026-12-07,distance only,desk,100,101,1
+2026-12-07,distance only,prayer/mirror,26,30,4
+2026-12-07,distance only,kitchen,20,25,5
+2026-12-07,distance only,bed,466,45,-421
+2026-12-07,distance only,not seen,765,1176,411
+2026-12-08,distance only,desk,177,206,29
+2026-12-08,distance only,prayer/mirror,52,60,8
+2026-12-08,distance only,kitchen,81,48,-33
+2026-12-08,distance only,bed,622,70,-552
+2026-12-08,distance only,not seen,471,1019,548
+2026-12-09,distance only,desk,363,362,-1
+2026-12-09,distance only,prayer/mirror,17,25,8
+2026-12-09,distance only,kitchen,0,16,16
+2026-12-09,distance only,bed,273,36,-237
+2026-12-09,distance only,not seen,742,956,214
+2026-12-10,distance only,desk,59,58,-1
+2026-12-10,distance only,prayer/mirror,5,6,1
+2026-12-10,distance only,kitchen,17,23,6
+2026-12-10,distance only,bed,564,31,-533
+2026-12-10,distance only,not seen,28,555,527
+2026-12-11,distance only,desk,29,35,6
+2026-12-11,distance only,prayer/mirror,0,11,11
+2026-12-11,distance only,kitchen,38,11,-27
+2026-12-11,distance only,bed,0,28,28
+2026-12-11,distance only,not seen,463,445,-18
+2026-12-12,distance only,desk,8,9,1
+2026-12-12,distance only,prayer/mirror,24,27,3
+2026-12-12,distance only,kitchen,14,9,-5
+2026-12-12,distance only,bed,0,6,6
+2026-12-12,distance only,not seen,60,55,-5
+2026-12-13,"x, y position",desk,9,9,0
+2026-12-13,"x, y position",prayer,19,10,-9
+2026-12-13,"x, y position",kitchen,0,4,4
+2026-12-13,"x, y position",mirror,0,0,0
+2026-12-13,"x, y position",bed,0,1,1
+2026-12-13,"x, y position",not seen,42,37,-5
+2026-12-15,"x, y position",desk,304,284,-20
+2026-12-15,"x, y position",prayer,33,27,-6
+2026-12-15,"x, y position",kitchen,83,76,-7
+2026-12-15,"x, y position",mirror,0,4,4
+2026-12-15,"x, y position",bed,68,42,-26
+2026-12-15,"x, y position",not seen,99,111,12
+2026-12-16,"x, y position",desk,34,33,-1
+2026-12-16,"x, y position",prayer,0,0,0
+2026-12-16,"x, y position",kitchen,16,16,0
+2026-12-16,"x, y position",mirror,0,0,0
+2026-12-16,"x, y position",bed,0,0,0
+2026-12-16,"x, y position",not seen,0,0,0

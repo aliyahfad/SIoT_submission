@@ -35,7 +35,7 @@ def read_env(path):
     return env
 
 
-db = sqlite3.connect(DB_PATH)
+db = sqlite3.connect(DB_PATH, timeout=30)   # wait (not crash) if another program is reading
 db.execute("""
     CREATE TABLE IF NOT EXISTS radar (
         pc_time REAL,        -- laptop clock (unix seconds): use this to line up with camera/diary/weather
@@ -117,9 +117,12 @@ try:
     for line, status in source:
         now_min = int(time.time() // 60)
         if now_min != minute:                     # one link_log row per minute
-            db.execute("INSERT INTO link_log VALUES (?,?,?,?,?,?)",
-                       (minute * 60, MODE, stats["received"], stats["bad_tag"], stats["replayed"], stats["malformed"]))
-            db.commit()
+            try:
+                db.execute("INSERT INTO link_log VALUES (?,?,?,?,?,?)",
+                           (minute * 60, MODE, stats["received"], stats["bad_tag"], stats["replayed"], stats["malformed"]))
+                db.commit()
+            except sqlite3.Error as e:
+                print(f"{time.strftime('%H:%M:%S')}  !! database error (link_log): {e}")
             if stats["bad_tag"] or stats["replayed"]:
                 print(f"!! last minute: {stats['bad_tag']} bad tags, {stats['replayed']} replayed packets dropped")
             stats = dict.fromkeys(stats, 0)
@@ -134,11 +137,16 @@ try:
             stats["malformed"] += 1
             continue
         stats["received"] += 1
-        db.execute("INSERT INTO radar VALUES (?,?,?,?,?,?,?,?,?,?,?)", [time.time(), p[0], *p[1]])
-        rows += 1
-        if rows % 50 == 0:                        # commit every ~5 s rather than every frame
-            db.commit()
-            print(f"{rows} frames logged ({MODE}) | latest: {line}")
+        try:
+            db.execute("INSERT INTO radar VALUES (?,?,?,?,?,?,?,?,?,?,?)", [time.time(), p[0], *p[1]])
+            rows += 1
+            if rows % 10 == 0:                    # commit about once a second (the live view reads these)
+                db.commit()
+            if rows % 3000 == 0:                  # a status line every ~5 min
+                print(f"{time.strftime('%H:%M:%S')}  {rows} frames logged ({MODE}) | latest: {line}")
+        except sqlite3.Error as e:                # log and carry on rather than stop
+            print(f"{time.strftime('%H:%M:%S')}  !! database error, retrying: {e}")
+            time.sleep(1)
 except KeyboardInterrupt:
     pass
 finally:

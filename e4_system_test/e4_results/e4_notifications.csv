@@ -1,0 +1,14 @@
+sent_at,rule,message,used_llm,llm_ms,send_ms,ok,rating,diary_now,diary_last_hour
+2026-12-14T22:47:00,desk_break,"Warning: You've been sitting at the desk for 60 minutes, which is roughly equivalent to 1 hour. You're not getting any younger, by the way.",1,12370.5,966.8,1,up,not logged,
+2026-12-14T23:00:00,daily_summary,"Your day consisted of 3.5 hours spent in a room, 165 minutes on the desk, 2 minutes in the kitchen, 3 minutes in front of a mirror, and 25 minutes in another room. Your day ended at 23:00.",1,21142.4,1077.5,1,down,not logged,
+2026-12-14T23:17:00,highlight,"You've spent less time in the room today than usual, with 2.4 hours spent in the room.",1,14171.5,1024.2,1,,not logged,
+2026-12-15T01:00:00,late_night,You are still at the desk at 01:00. Consider taking a break to rest.,1,12277.7,636.1,1,up,not logged,
+2026-12-15T11:30:00,lie_in,It's 11:30. The radar last saw you at 01:06. Just checking you exist.,0,32165.7,809.4,1,up,bed,bed
+2026-12-15T13:00:00,morning_brief,"You've woken up on a Tuesday. The current temperature is 14 degrees Celsius, and it feels like 12 degrees to you.",1,14098.6,527.5,1,up,desk,"bed, desk, bathroom"
+2026-12-15T13:51:00,snack_radar,You have visited the kitchen 3 times in the last hour. Your excessive kitchen exploration may be related to food preparation or refreshment.,1,12379.4,537.6,1,up,kitchen,"bathroom, desk, prayer, out, kitchen"
+2026-12-15T14:55:00,daylight,"Reminder: It's currently 14:55, and the sunset is in 1 hour and 0 minutes. Your day is coming to a close.",1,14078.2,677.9,1,down,desk,"kitchen, desk"
+2026-12-15T15:22:00,desk_break,"Reminder: You've been sitting at your desk for 60 minutes, Tuesday at 15:22. Take a break, human.",1,14972.6,1220.1,1,up,desk,desk
+2026-12-15T17:00:00,desk_break,You've been at the desk for 60 minutes. Consider taking a break to stretch and rest.,1,15761.3,740.7,1,,desk,desk
+2026-12-15T23:00:00,highlight,1799 metres walked today. One would assume it's just a Tuesday.,1,25134.0,723.1,1,,room,"desk, room"
+2026-12-16T01:00:00,late_night,"Current time is 01:00. You are still at the desk, which remains stationary and unyielding.",1,18634.7,649.9,1,,not logged,"kitchen, desk"
+2026-12-16T01:16:00,desk_break,"Minutes at desk: 44. You're starting to think the desk is an extension of your body, not the other way around.",1,23910.3,683.2,1,,not logged,desk

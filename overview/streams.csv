@@ -1,0 +1,5 @@
+stream,interval,rows,from,to,coverage_%,gaps_over_1_min
+Radar (LD2450 via ESP32),0.09 s (11.2 Hz),6694287,2026-12-06 17:04:00,2026-12-15 17:24:00,76.6,6.0
+"Weather (Open-Meteo, current)",5 min,2332,2026-12-06 00:01:45,2026-12-15 17:21:15,83.3,5.0
+Trains (Rail Data Marketplace),5 min,15978,2026-12-06 00:01:45,2026-12-15 17:21:15,75.3,6.0
+Prayer times (London Prayer Times),1 day,11,2026-12-05,2026-12-15,,
