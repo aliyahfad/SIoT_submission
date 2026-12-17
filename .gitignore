@@ -15,3 +15,5 @@ __pycache__/
 trains_test.py
 prayer_test.py
 lidar-env/
+e3_diary_test/diary.csv
+e3_diary_test/results/e3_minutes.csv
