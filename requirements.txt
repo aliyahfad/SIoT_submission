@@ -1,0 +1,9 @@
+numpy
+pandas
+matplotlib
+scikit-learn
+opencv-python
+pyserial
+requests
+# LiDAR scripts only (separate environment):
+# pyrealsense2==2.54.2

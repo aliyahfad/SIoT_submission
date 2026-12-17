@@ -4,6 +4,11 @@
 *.jpg
 *.npy
 *.npz
+.vscode/
+radar/.pio/
+*.JPEG
+*.jpeg
+*.png.bak
 .env
 rgb/
 __pycache__/
