@@ -95,4 +95,4 @@ E1 used session `session_20261213_0051` (after the radar was remounted). E2–E4
 
 ## AI use
 
-Generative AI (Claude) was used to help with code, analysis and report drafting; see the AI usage statement in the report.
+Generative AI was used to help with code, analysis and report editing.
