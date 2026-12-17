@@ -10,8 +10,8 @@ from datetime import datetime, timezone, date
 DB_PATH = "siot_external.db"
 
 # weather constants
-LAT = 51.571297
-LON = -0.2228664
+LAT = 51.57
+LON = -0.22
 
 
 URL = "https://api.open-meteo.com/v1/forecast"
